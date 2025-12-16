@@ -8,7 +8,7 @@ class Comentario(Base):
     fecha_creacion = Column(Date)
     contenido = Column(String(200))
 
-    usuario = relationship("Usuario", back_populates="comentario")
+    usuario = relationship("Usuario", back_populates="comentarios")
     # Clave foránea
     noticia_id = Column(Integer,
                         ForeignKey("noticias.id_noticia"))

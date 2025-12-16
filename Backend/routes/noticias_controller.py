@@ -32,7 +32,7 @@ async def crear_noticia(
     except Exception as e:
         print(f"[noticias] crear_noticia: error printing current_user: {e}")
 
-    if getattr(current_user, 'rol_id', None) not in [1, 2]:  # Asumiendo 1: admin, 2: escritor
+    if getattr(current_user, 'rol_id', None) not in [2, 4]:  # 2: escritor, 4: admin
         raise HTTPException(status_code=403, detail="No tienes permisos para crear noticias")
 
     # Leer body raw para depurar y aceptar variantes - evita 422 por validación automática
@@ -102,7 +102,7 @@ async def actualizar_noticia(
     if not db_noticia:
         raise HTTPException(status_code=404, detail="Noticia no encontrada")
     
-    if current_user.rol_id not in [1, 2] or (
+    if current_user.rol_id not in [2, 4] or (
         current_user.rol_id == 2 and db_noticia.usuario_escritor_id != current_user.id_usuario
     ):
         raise HTTPException(status_code=403, detail="No tienes permisos para editar esta noticia")
@@ -125,7 +125,7 @@ async def eliminar_noticia(
     if not db_noticia:
         raise HTTPException(status_code=404, detail="Noticia no encontrada")
     
-    if current_user.rol_id != 1 and (
+    if current_user.rol_id != 4 and (
         current_user.rol_id == 2 and db_noticia.usuario_escritor_id != current_user.id_usuario
     ):
         raise HTTPException(status_code=403, detail="No tienes permisos para eliminar esta noticia")
@@ -182,7 +182,7 @@ async def subir_imagen_noticia(
     if not db_noticia:
         raise HTTPException(status_code=404, detail="Noticia no encontrada")
     
-    if current_user.rol_id not in [1, 2] or (
+    if current_user.rol_id not in [2, 4] or (
         current_user.rol_id == 2 and db_noticia.usuario_escritor_id != current_user.id_usuario
     ):
         raise HTTPException(status_code=403, detail="No tienes permisos para modificar esta noticia")
