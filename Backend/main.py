@@ -13,7 +13,7 @@ app = FastAPI(title="SN-52 Backend")
 # Configurar CORS para permitir peticiones desde el frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Permitir todos los orígenes para probar
+    allow_origins=["*"],  # Permitir todos los orígene jajajaj
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
